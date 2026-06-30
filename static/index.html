@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam Split — Stem Separator | Chordle</title>
+  <meta name="description" content="Split songs into drums, bass, vocals, guitar, and more. A free stem separation tool from Chordle.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">♫</span>
+        <div>
+          <h1>Jam Split</h1>
+          <p class="tagline">Split tracks into drums, bass, vocals, guitar, piano & more</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="upload-section" class="card upload-card">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="file-input" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac,.wma,audio/*" hidden>
+          <div class="dropzone-content">
+            <div class="dropzone-icon">↑</div>
+            <p class="dropzone-title">Drop an audio file here</p>
+            <p class="dropzone-hint">MP3, WAV, FLAC, OGG, M4A — or click to browse</p>
+          </div>
+        </div>
+        <div id="processing" class="processing hidden">
+          <div class="spinner"></div>
+          <p>Separating stems with Demucs…</p>
+          <p class="processing-hint">This can take a few minutes depending on song length</p>
+        </div>
+      </section>
+
+      <section id="results-section" class="hidden">
+        <div class="card file-info">
+          <span id="filename"></span>
+          <span class="badge">6 stems</span>
+        </div>
+
+        <div class="card">
+          <h2>Individual stems</h2>
+          <p class="section-desc">Download or preview each separated track.</p>
+          <div id="stems-grid" class="stems-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Remove stems &amp; remix</h2>
+          <p class="section-desc">Uncheck stems to exclude them, then build a custom mix.</p>
+
+          <div id="presets" class="presets"></div>
+
+          <div id="exclude-controls" class="exclude-controls"></div>
+
+          <button id="mix-btn" class="btn btn-primary">Build custom mix</button>
+          <div id="mix-result" class="mix-result hidden"></div>
+        </div>
+      </section>
+
+      <section id="error-section" class="card error-card hidden">
+        <p id="error-message"></p>
+        <button id="retry-btn" class="btn btn-secondary">Try again</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Jam Split is a free stem separator from
+        <a href="https://chordle.online/" target="_blank" rel="noopener">Chordle</a>
+        — isolate drums, bass, vocals, guitar, and piano from any track.
+      </p>
+      <p>
+        More music games, ear training, and tools at
+        <a href="https://chordle.online/" target="_blank" rel="noopener">chordle.online</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
